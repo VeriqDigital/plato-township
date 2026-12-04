@@ -14,7 +14,7 @@ export type AnnouncementCategory = (typeof announcementCategories)[number];
 export type AnnouncementResource = {
   label: string;
   href: string;
-  fileType?: "PDF" | "Web page" | "Document";
+  fileType?: "PDF" | "Image" | "Web page" | "Document";
   external?: boolean;
 };
 
@@ -36,6 +36,24 @@ export type Announcement = {
 // Minimum required fields: slug, title, summary, body, category, and publishedAt.
 // expiresAt is the final America/Chicago calendar date the notice stays current.
 export const announcements: readonly Announcement[] = [
+  {
+    slug: "seeking-neighborhood-representatives",
+    title: "Seeking Neighborhood Representatives",
+    summary:
+      "Help us connect our community. Plato Township is seeking neighborhood representatives for HOAs, subdivisions, and rural neighborhoods.",
+    body: [
+      "Plato Township is looking for neighborhood representatives to help connect our community, including HOAs, subdivisions, and rural neighborhoods.",
+      "Please provide your neighborhood or HOA name, a contact person's name, and their preferred email address or phone number, with that person's permission.",
+      "Contact the Township Supervisor at Supervisor@PlatoTwp.gov or 847-464-4228. The township website is www.platotwp.gov.",
+    ],
+    category: "Township Office",
+    publishedAt: "2026-12-03",
+    attachment: {
+      label: "View Neighborhood Representatives Flyer",
+      href: "/neighborhood-representatives.png",
+      fileType: "Image",
+    },
+  },
   // Temporary homepage feature: current through October 12 in America/Chicago.
   {
     slug: "coat-drive-2026",

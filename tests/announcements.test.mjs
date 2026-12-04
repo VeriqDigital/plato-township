@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
+  announcements,
+  getActiveAnnouncements,
   getAnnouncementBySlug,
   getArchivedAnnouncements,
   getHomepageAnnouncements,
@@ -37,4 +40,39 @@ test("expiration uses Chicago calendar dates across daylight saving changes", ()
   const winterNotice = { ...coatDrive, expiresAt: "2026-11-01" };
   assert.equal(isAnnouncementExpired(winterNotice, new Date("2026-11-02T05:59:59Z")), false);
   assert.equal(isAnnouncementExpired(winterNotice, new Date("2026-11-02T06:00:00Z")), true);
+});
+
+test("neighborhood representatives notice stays active and eligible for the homepage", () => {
+  const notice = getAnnouncementBySlug("seeking-neighborhood-representatives");
+  assert(notice);
+  assert.equal(notice.title, "Seeking Neighborhood Representatives");
+  assert.equal(notice.publishedAt, "2026-12-03");
+  assert.equal(notice.expiresAt, undefined);
+
+  for (const timestamp of ["2026-12-03T18:00:00Z", "2030-12-03T18:00:00Z"]) {
+    const date = new Date(timestamp);
+    assert.equal(isAnnouncementExpired(notice, date), false);
+    assert(getActiveAnnouncements(date).includes(notice));
+    assert(getHomepageAnnouncements(3, date).includes(notice));
+    assert(!getArchivedAnnouncements(date).includes(notice));
+  }
+});
+
+test("announcement attachments retain their original image and PDF formats", () => {
+  assert.equal(new Set(announcements.map(({ slug }) => slug)).size, announcements.length);
+  const notice = getAnnouncementBySlug("seeking-neighborhood-representatives");
+  assert.equal(notice.attachment.fileType, "Image");
+  assert.equal(notice.attachment.label, "View Neighborhood Representatives Flyer");
+  assert.equal(notice.attachment.href, "/neighborhood-representatives.png");
+
+  for (const { attachment } of announcements) {
+    if (!attachment) continue;
+    const bytes = readFileSync(new URL(`../public${attachment.href}`, import.meta.url));
+    if (attachment.fileType === "Image") {
+      assert.deepEqual(bytes.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+    } else {
+      assert.equal(attachment.fileType, "PDF");
+      assert.equal(bytes.subarray(0, 5).toString(), "%PDF-");
+    }
+  }
 });
