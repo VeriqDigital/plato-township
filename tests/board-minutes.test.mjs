@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { boardMinutesByYear } from "../data/board-minutes.ts";
@@ -30,4 +31,23 @@ test("September 2026 minutes use the supplied PDF and verified meeting date once
     date: "September 22, 2026",
     filename: "09. September 2026 Minutes - a.pdf",
   }]);
+});
+
+test("October 2026 appears once and preserves the complete supplied approved PDF", () => {
+  const minutes = boardMinutesByYear.find(({ year }) => year === "2026").documents;
+  const october = minutes.filter(({ date }) => date.startsWith("October"));
+  assert.deepEqual(october, [{
+    date: "October 27, 2026",
+    filename: "10. October 2026 Approved Minutes.pdf",
+  }]);
+
+  // Fingerprint of Mike's original four-page PDF, including its approval signature page.
+  const pdf = readFileSync(new URL(
+    `../public/board-meeting-minutes/${encodeURIComponent(october[0].filename)}`,
+    import.meta.url,
+  ));
+  assert.equal(
+    createHash("sha256").update(pdf).digest("hex"),
+    "de4f27ee70560b3df7e9e37347ba083b4ed668afef9d20b610e37c37bdb27196",
+  );
 });

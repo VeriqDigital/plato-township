@@ -117,7 +117,8 @@ export function AnnouncementResourceLink({
 }: {
   resource: AnnouncementResource;
 }) {
-  const opensNewTab = resource.external || resource.fileType === "PDF";
+  const opensNewTab =
+    resource.external || resource.fileType === "PDF" || resource.fileType === "Image";
   const content = (
     <>
       <span className="min-w-0">
@@ -127,7 +128,7 @@ export function AnnouncementResourceLink({
         <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.12em] text-(--ink-muted)">
           {resource.fileType ?? "Resource"}
           {resource.external ? " · External site" : ""}
-          {resource.fileType === "PDF" ? " · Opens in a new tab" : ""}
+          {opensNewTab ? " · Opens in a new tab" : ""}
         </span>
       </span>
       <span aria-hidden="true" className="shrink-0 text-(--red)">
