@@ -368,12 +368,6 @@ export const assessorDepartment = {
   propertySearchPath: "/departments/assessor/property-search",
   externalPropertySearchUrl:
     "http://platotownshipassessor.com/SearchOptions",
-  deputyPortrait: {
-    src: "/assessor/stephanie-hulke.png",
-    alt: "Stephanie Hulke, Plato Township Deputy Assessor",
-    width: 355,
-    height: 463,
-  },
 } as const;
 
 export const cemeteryDistrict = {
