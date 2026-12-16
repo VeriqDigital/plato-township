@@ -81,7 +81,6 @@ export default function AssessorPage() {
         <DepartmentPerson
           name={assessorDepartment.deputyAssessor}
           title="Deputy Assessor"
-          image={assessorDepartment.deputyPortrait}
         />
       </DepartmentSection>
 

@@ -109,6 +109,25 @@ export default function SupervisorPage() {
                 </div>
               </dl>
             </div>
+
+            <div className="mt-7 border-t border-(--line) pt-6">
+              <h3 className="text-lg font-semibold text-(--navy)">
+                Office Information
+              </h3>
+              <p className="mt-3 text-base font-semibold leading-7 text-(--red-dark)">
+                Visits are by appointment only.
+              </p>
+              <dl className="mt-4 text-base leading-7">
+                <div>
+                  <dt className="font-semibold text-(--navy)">
+                    General Office Hours
+                  </dt>
+                  <dd className="text-(--ink-muted)">
+                    Monday–Friday: 10:00 AM – 4:00 PM
+                  </dd>
+                </div>
+              </dl>
+            </div>
           </aside>
 
           <div>
