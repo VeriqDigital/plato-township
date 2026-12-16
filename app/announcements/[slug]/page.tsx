@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -66,6 +67,7 @@ export default async function AnnouncementDetailPage({
   if (!announcement) notFound();
 
   const archived = isAnnouncementExpired(announcement);
+  const externalLink = announcement.externalLink;
   const resources = [announcement.attachment, announcement.externalLink].filter(
     (resource): resource is AnnouncementResource => Boolean(resource),
   );
@@ -120,7 +122,29 @@ export default async function AnnouncementDetailPage({
 
             <div className="space-y-6 text-base leading-8 text-(--ink-muted) sm:text-lg sm:leading-9">
               {announcement.body.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+                <p key={paragraph}>
+                  {externalLink
+                    ? paragraph.split(externalLink.href).map((text, index) => (
+                        <Fragment key={index}>
+                          {index > 0 && (
+                            <a
+                              href={externalLink.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="break-words underline decoration-(--line) underline-offset-4 transition hover:text-(--red)"
+                            >
+                              {externalLink.href}
+                              <span aria-hidden="true" className="ml-1 text-(--red)">
+                                ↗
+                              </span>
+                              <span className="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          )}
+                          {text}
+                        </Fragment>
+                      ))
+                    : paragraph}
+                </p>
               ))}
             </div>
 
