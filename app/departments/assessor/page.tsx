@@ -31,48 +31,6 @@ export default function AssessorPage() {
       </DepartmentSection>
 
       <DepartmentSection
-        id="assessor-office-information"
-        title="Office Information"
-        intro={`${assessorDepartment.hours}. ${assessorDepartment.appointmentNote}.`}
-        className="mt-12"
-      >
-        <dl className="mt-6 grid border-t border-l border-(--line) sm:grid-cols-2">
-          {department.contacts.map((contact) => (
-            <div
-              key={contact.label}
-              className="border-r border-b border-(--line) p-5"
-            >
-              <dt className="text-sm font-semibold text-(--navy)">
-                {contact.label}
-              </dt>
-              <dd className="mt-2 min-w-0 break-words text-sm leading-6 text-(--ink-muted)">
-                {contact.href ? (
-                  <a
-                    href={contact.href}
-                    target={contact.external ? "_blank" : undefined}
-                    rel={contact.external ? "noreferrer" : undefined}
-                    className="inline-flex min-h-11 items-center underline decoration-(--line) underline-offset-4 hover:text-(--red)"
-                  >
-                    {contact.value}
-                    {contact.external && (
-                      <>
-                        <span aria-hidden="true" className="ml-1 text-(--red)">
-                          ↗
-                        </span>
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </>
-                    )}
-                  </a>
-                ) : (
-                  contact.value
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </DepartmentSection>
-
-      <DepartmentSection
         id="deputy-assessor"
         title="Deputy Assessor"
         intro="Deputy Assessor information published by the township."

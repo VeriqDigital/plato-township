@@ -37,6 +37,31 @@ export type Announcement = {
 // expiresAt is the final America/Chicago calendar date the notice stays current.
 export const announcements: readonly Announcement[] = [
   {
+    slug: "community-concerns-regarding-coyote-sightings",
+    title: "Community Concerns Regarding Coyote Sightings",
+    summary:
+      "Plato Township has received ongoing community concerns regarding coyote sightings in residential areas near Bowes Creek and Russell Road.",
+    body: [
+      "Plato Township has received ongoing community concerns regarding coyote sightings in residential areas near Bowes Creek and Russell Road. To address this proactively, the Township has contacted an Urban Coyote Specialist with a proven track record in other metro-area communities.",
+      "To help the specialist better understand our local coyote population and patterns, we are asking for the community's assistance. Residents who observe a coyote in their neighborhood are encouraged to report the sighting and the condition of the animal at http://scientificwildlifemanagement.com/report-a-sighting.",
+      "As coyotes are wild animals, residents should never actively search for or approach them. Please stay tuned for additional information as we continue to investigate this matter.",
+    ],
+    category: "Township Office",
+    publishedAt: "2026-12-16",
+    attachment: {
+      label:
+        "Evaluating Lethal Coyote Management in the Chicago Metropolitan Area Using a Conflict Recurrence Metric (PDF)",
+      href: "/documents/evaluating-lethal-coyote-management-chicago-metropolitan-area.pdf",
+      fileType: "PDF",
+    },
+    externalLink: {
+      label: "http://scientificwildlifemanagement.com/report-a-sighting",
+      href: "http://scientificwildlifemanagement.com/report-a-sighting",
+      fileType: "Web page",
+      external: true,
+    },
+  },
+  {
     slug: "seeking-neighborhood-representatives",
     title: "Seeking Neighborhood Representatives",
     summary:
