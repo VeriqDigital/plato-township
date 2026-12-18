@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { findAgendaByDate, getAgendaHref } from "@/data/board-agendas";
 import {
   getUpcomingMeetings,
   meetingSchedules,
@@ -77,6 +78,7 @@ const MeetingSchedule = ({ initialYear }: { initialYear: number }) => {
       </div>
       <div id="meeting-schedule-list" aria-labelledby="meeting-schedule-heading" className="border-t border-(--line)">
         {schedule.meetings.map((meeting) => {
+          const agenda = findAgendaByDate(meeting.isoDate);
           const isAnnualMeeting = meeting.type === "annual";
           const isNextMeeting = meeting.isoDate === nextMeeting?.isoDate;
 
@@ -112,6 +114,17 @@ const MeetingSchedule = ({ initialYear }: { initialYear: number }) => {
                     </span>
                   )}
                 </p>
+                {agenda && (
+                  <a
+                    href={getAgendaHref(agenda.filename)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex min-h-11 items-center py-2 text-sm font-semibold text-(--navy) underline decoration-(--red)/40 underline-offset-4 hover:text-(--red) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--red)"
+                  >
+                    View Agenda (PDF)
+                    <span className="sr-only"> for {meeting.date} (opens in a new tab)</span>
+                  </a>
+                )}
               </div>
               <p className="text-base font-semibold text-(--navy)">
                 {meeting.time}

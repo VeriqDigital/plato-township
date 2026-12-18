@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { findAgendaByDate, getAgendaHref } from "@/data/board-agendas";
 import { getUpcomingMeetings } from "@/data/board-meetings";
 
 const MeetingsSection = () => {
@@ -41,32 +42,49 @@ const MeetingsSection = () => {
           </div>
 
           <div className="border-t border-white/20">
-            {meetings.map((meeting) => (
-              <article
-                key={`${meeting.isoDate}-${meeting.type}`}
-                className="grid grid-cols-[3.75rem_minmax(0,1fr)] gap-4 border-b border-white/16 py-6 min-[375px]:grid-cols-[4.5rem_minmax(0,1fr)] min-[375px]:gap-6 sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:items-center"
-              >
-                <div className="border-r border-white/18 pr-5 text-center">
-                  <p className="font-heading text-4xl leading-none">{meeting.day}</p>
-                  <p className="mt-1 text-[10px] font-bold tracking-[0.2em] text-(--red-light)">
-                    {meeting.month}
-                  </p>
-                </div>
-                <div className="min-w-0">
-                  <p className="mb-1 text-xs font-medium text-white/45">
-                    {meeting.date}
-                  </p>
-                  <h3 className="text-xl font-semibold">{meeting.label}</h3>
-                  <p className="mt-1 text-base text-white/65">Plato Township Hall · {meeting.time}</p>
-                </div>
-                <Link
-                  href="/board-meetings"
-                  className="col-start-2 inline-flex min-h-11 w-fit items-center py-2 text-sm font-semibold text-white/70 underline decoration-white/25 underline-offset-4 hover:text-white sm:col-start-auto"
+            {meetings.map((meeting) => {
+              const agenda = findAgendaByDate(meeting.isoDate);
+
+              return (
+                <article
+                  key={`${meeting.isoDate}-${meeting.type}`}
+                  className="grid grid-cols-[3.75rem_minmax(0,1fr)] gap-4 border-b border-white/16 py-6 min-[375px]:grid-cols-[4.5rem_minmax(0,1fr)] min-[375px]:gap-6 sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:items-center"
                 >
-                  Details
-                </Link>
-              </article>
-            ))}
+                  <div className="border-r border-white/18 pr-5 text-center">
+                    <p className="font-heading text-4xl leading-none">{meeting.day}</p>
+                    <p className="mt-1 text-[10px] font-bold tracking-[0.2em] text-(--red-light)">
+                      {meeting.month}
+                    </p>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="mb-1 text-xs font-medium text-white/45">
+                      {meeting.date}
+                    </p>
+                    <h3 className="text-xl font-semibold">{meeting.label}</h3>
+                    <p className="mt-1 text-base text-white/65">Plato Township Hall · {meeting.time}</p>
+                  </div>
+                  <div className="col-start-2 flex flex-wrap items-center gap-x-5 sm:col-start-auto sm:flex-col sm:items-start">
+                    {agenda && (
+                      <a
+                        href={getAgendaHref(agenda.filename)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 w-fit items-center py-2 text-sm font-semibold text-white underline decoration-(--red-light) underline-offset-4 hover:text-(--red-light) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                      >
+                        View Agenda
+                        <span className="sr-only"> (PDF) for {meeting.date} (opens in a new tab)</span>
+                      </a>
+                    )}
+                    <Link
+                      href="/board-meetings"
+                      className="inline-flex min-h-11 w-fit items-center py-2 text-sm font-semibold text-white/70 underline decoration-white/25 underline-offset-4 hover:text-white"
+                    >
+                      Details
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
             {currentDate && meetings.length === 0 && (
               <p className="border-b border-white/16 py-8 text-base text-white/70">
                 No additional meetings are currently scheduled.

@@ -2,12 +2,20 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import MeetingSchedule from "@/components/meetings/MeetingSchedule";
 import { siteConfig } from "@/config/site";
+import { getAgendaHref, getBoardAgendasByYear } from "@/data/board-agendas";
 import { getDefaultMeetingYear } from "@/data/board-meetings";
 
 export const metadata: Metadata = {
   title: "Board Meetings",
-  description: "Browse Plato Township Board meeting schedules by year, including the official 2027 schedule, and find meeting times and location.",
+  description: "Browse Plato Township Board meeting schedules and published agendas by year, and find meeting times and location.",
 };
+
+const agendaDateFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: "UTC",
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+});
 
 export default async function BoardMeetingsPage() {
   // Choose the current Chicago year at request time, rather than build time.
@@ -50,6 +58,57 @@ export default async function BoardMeetingsPage() {
           </div>
 
           <MeetingSchedule initialYear={getDefaultMeetingYear(new Date())} />
+        </div>
+      </section>
+
+      <section aria-labelledby="meeting-agendas-heading" className="border-t border-(--line) bg-(--mist) py-14 sm:py-16">
+        <div className="mx-auto max-w-(--container-width) px-6">
+          <h2 id="meeting-agendas-heading" className="text-3xl font-semibold tracking-tight text-(--navy)">
+            Meeting Agendas
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-(--ink-muted)">
+            Browse published agendas by year. Agendas remain available here after each meeting.
+            Select a meeting date to open its PDF in a new tab.
+          </p>
+          <div className="mt-8 space-y-4">
+            {getBoardAgendasByYear().map((group, index) => (
+              <details key={group.year} open={index === 0} className="border border-(--line) bg-white">
+                <summary className="min-h-11 cursor-pointer px-5 py-4 text-xl font-semibold text-(--navy) marker:text-(--red) hover:text-(--red) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--red)">
+                  {group.year} Agendas
+                  <span className="ml-3 text-sm font-normal text-(--ink-muted)">
+                    ({group.documents.length})
+                  </span>
+                </summary>
+                <ul className="border-t border-(--line) px-5">
+                  {group.documents.map((agenda) => {
+                    const date = agendaDateFormatter.format(new Date(`${agenda.isoDate}T00:00:00Z`));
+
+                    return (
+                      <li key={agenda.filename} className="grid gap-3 border-b border-(--line) py-5 last:border-b-0 sm:grid-cols-[1fr_auto] sm:items-center">
+                        <div>
+                          <h3 className="text-lg font-semibold text-(--navy)">
+                            <time dateTime={agenda.isoDate}>{date}</time>
+                          </h3>
+                          {agenda.description && (
+                            <p className="mt-1 text-sm font-semibold text-(--red-dark)">{agenda.description}</p>
+                          )}
+                        </div>
+                        <a
+                          href={getAgendaHref(agenda.filename)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 w-fit items-center border border-(--navy) px-4 py-2.5 text-sm font-semibold text-(--navy) transition hover:bg-(--navy) hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--red)"
+                        >
+                          View Agenda (PDF)
+                          <span className="sr-only"> for {date} (opens in a new tab)</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </main>
