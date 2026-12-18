@@ -34,6 +34,8 @@ npm run build
 - Township/global contact info and navigation: `config/site.ts`
 - Announcements: `data/announcements.ts`
 - Board meeting schedule: `data/board-meetings.ts`
+- Board agenda metadata: `data/board-agendas.ts`
+- Board agenda PDF files: `public/board-meeting-agendas/`
 - Board minutes metadata: `data/board-minutes.ts`
 - Board minute PDF files: `public/board-meeting-minutes/`
 - Documents & Records registry: `data/documents.ts`
@@ -79,6 +81,34 @@ without `public/`) only after verifying the file exists. The 2027 PDF is
 Omit `officialPdf` when the township has not supplied a PDF. Never fabricate a
 replacement. Run `node --test tests/*.test.mjs` with Node 22.18+ along with lint,
 type-check, and build before submitting schedule changes.
+
+### Meeting agendas
+
+To publish the next month's agenda:
+
+1. Copy the township's original PDF, without converting or editing it, to
+   `public/board-meeting-agendas/YYYY-MM-DD-agenda.pdf`.
+2. Add an entry to `boardAgendas` in `data/board-agendas.ts`, for example:
+
+   ```ts
+   { isoDate: "2027-01-26", filename: "2027-01-26-agenda.pdf" },
+   ```
+
+   Use the confirmed meeting date in `YYYY-MM-DD` format and the exact PDF
+   filename. Add `description` for an unusual or special meeting when needed.
+   Keep one agenda per ISO date and give each PDF a unique filename. Do not
+   infer meeting dates from filenames or add dates to the schedule here.
+3. Run the tests, lint, type-check, and build commands above. Preview the
+   matching schedule row, homepage meeting (if upcoming), and year archive
+   on `/board-meetings`; confirm each agenda link opens the original PDF.
+4. Submit and publish the change in time for the agenda to be available at
+   least two days before the meeting. Publishing is manual.
+
+Only add the entry once its PDF is supplied. The schedule and homepage show
+agenda links for matching meeting ISO dates; the archive automatically groups
+all registered agendas by year, newest first. Retain prior records and PDFs
+after meetings pass. Historical agendas use the same process and do not need
+to be added to the meeting schedule.
 
 ### Documents & Records
 
