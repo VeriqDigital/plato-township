@@ -12,6 +12,17 @@ export type BoardAgendaYear = {
 // Retain published records here after their meetings have passed.
 export const boardAgendas: BoardAgendaDocument[] = [
   { isoDate: "2026-12-22", filename: "2026-12-22-agenda.pdf" },
+  { isoDate: "2026-11-24", filename: "2026-11-24-agenda.pdf" },
+  { isoDate: "2026-10-27", filename: "2026-10-27-agenda.pdf" },
+  { isoDate: "2026-09-22", filename: "2026-09-22-agenda.pdf" },
+  { isoDate: "2026-08-25", filename: "2026-08-25-agenda.pdf" },
+  { isoDate: "2026-07-28", filename: "2026-07-28-agenda.pdf" },
+  { isoDate: "2026-06-23", filename: "2026-06-23-agenda.pdf" },
+  { isoDate: "2026-05-26", filename: "2026-05-26-agenda.pdf" },
+  { isoDate: "2026-04-28", filename: "2026-04-28-agenda.pdf" },
+  { isoDate: "2026-03-24", filename: "2026-03-24-agenda.pdf" },
+  { isoDate: "2026-02-24", filename: "2026-02-24-agenda.pdf" },
+  { isoDate: "2026-01-27", filename: "2026-01-27-agenda.pdf" },
 ];
 
 export const findAgendaByDate = (isoDate: string) =>
