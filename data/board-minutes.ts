@@ -23,6 +23,7 @@ export const boardMinutesByYear: BoardMinuteYear[] = [
       { date: "August 25, 2026", filename: "08 Aug 2026Minutes - signed.pdf" },
       { date: "September 22, 2026", filename: "09. September 2026 Minutes - a.pdf" },
       { date: "October 27, 2026", filename: "10. October 2026 Approved Minutes.pdf" },
+      { date: "November 10, 2026", filename: "11. Nov 2026 Minutes (Approved) - Dec 2026 meeting.pdf" },
     ],
   },
   {
