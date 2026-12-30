@@ -22,7 +22,15 @@ export type Announcement = {
   slug: string;
   title: string;
   summary: string;
-  body: readonly string[];
+  body: readonly (string | { heading: string; items: readonly string[] })[];
+  contact?: {
+    heading: string;
+    name: string;
+    role: string;
+    department: string;
+    phone: string;
+    email: string;
+  };
   category: AnnouncementCategory;
   publishedAt: string;
   expiresAt?: string;
@@ -36,6 +44,49 @@ export type Announcement = {
 // Minimum required fields: slug, title, summary, body, category, and publishedAt.
 // expiresAt is the final America/Chicago calendar date the notice stays current.
 export const announcements: readonly Announcement[] = [
+  {
+    slug: "zoning-petition-4697",
+    title:
+      "Public Notice – Proposed Commercial Solar Energy Facility (Zoning Petition No. 4697)",
+    summary:
+      "Kane County has received an application for a Special Use in the F-Farming District to allow for the development of a Commercial Solar Energy Facility in Plato Township, unincorporated Kane County, Illinois.",
+    body: [
+      {
+        heading: "Project Details",
+        items: [
+          "Project name: SV CSG Baker Solar LLC",
+          "Zoning Petition No.: 4697",
+          "Location: North of IL Route 47, west of Burlington Road",
+          "Property Identification Number (PIN): 05-31-400-025",
+        ],
+      },
+      {
+        heading: "Tentative Meeting Schedule",
+        items: [
+          "Zoning Board of Appeals (Public Hearing): Tuesday, February 9, 2027",
+          "Development Committee: Tuesday, February 16, 2027",
+          "Kane County Board: Tuesday, March 9, 2027",
+        ],
+      },
+      "Application documents are available on the Kane County Zoning Petitions page under Petition No. 4697.",
+    ],
+    category: "Township Office",
+    publishedAt: "2026-12-30",
+    externalLink: {
+      label: "View Kane County Zoning Petitions",
+      href: "https://www.kanecountyil.gov/FDER/Pages/Development/BuildingAndZoning/Zoning-Petitions.aspx",
+      fileType: "Web page",
+      external: true,
+    },
+    contact: {
+      heading: "Kane County Contact",
+      name: "Natalie Zine",
+      role: "Building and Zoning Division Manager",
+      department: "Kane County Development & Community Services Department",
+      phone: "630-232-3494",
+      email: "zinenatalie@kanecountyil.gov",
+    },
+  },
   {
     slug: "community-concerns-regarding-coyote-sightings",
     title: "Community Concerns Regarding Coyote Sightings",

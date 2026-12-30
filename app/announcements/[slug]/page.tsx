@@ -67,7 +67,7 @@ export default async function AnnouncementDetailPage({
   if (!announcement) notFound();
 
   const archived = isAnnouncementExpired(announcement);
-  const externalLink = announcement.externalLink;
+  const { externalLink, contact } = announcement;
   const resources = [announcement.attachment, announcement.externalLink].filter(
     (resource): resource is AnnouncementResource => Boolean(resource),
   );
@@ -121,31 +121,48 @@ export default async function AnnouncementDetailPage({
             )}
 
             <div className="space-y-6 text-base leading-8 text-(--ink-muted) sm:text-lg sm:leading-9">
-              {announcement.body.map((paragraph) => (
-                <p key={paragraph}>
-                  {externalLink
-                    ? paragraph.split(externalLink.href).map((text, index) => (
-                        <Fragment key={index}>
-                          {index > 0 && (
-                            <a
-                              href={externalLink.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="break-words underline decoration-(--line) underline-offset-4 transition hover:text-(--red)"
-                            >
-                              {externalLink.href}
-                              <span aria-hidden="true" className="ml-1 text-(--red)">
-                                ↗
-                              </span>
-                              <span className="sr-only"> (opens in a new tab)</span>
-                            </a>
-                          )}
-                          {text}
-                        </Fragment>
-                      ))
-                    : paragraph}
-                </p>
-              ))}
+              {announcement.body.map((paragraph) => {
+                if (typeof paragraph !== "string") {
+                  return (
+                    <section key={paragraph.heading}>
+                      <h2 className="text-2xl font-semibold tracking-tight text-(--navy)">
+                        {paragraph.heading}
+                      </h2>
+                      <ul className="mt-3 list-disc pl-6">
+                        {paragraph.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </section>
+                  );
+                }
+
+                return (
+                  <p key={paragraph}>
+                    {externalLink
+                      ? paragraph.split(externalLink.href).map((text, index) => (
+                          <Fragment key={index}>
+                            {index > 0 && (
+                              <a
+                                href={externalLink.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="break-words underline decoration-(--line) underline-offset-4 transition hover:text-(--red)"
+                              >
+                                {externalLink.href}
+                                <span aria-hidden="true" className="ml-1 text-(--red)">
+                                  ↗
+                                </span>
+                                <span className="sr-only"> (opens in a new tab)</span>
+                              </a>
+                            )}
+                            {text}
+                          </Fragment>
+                        ))
+                      : paragraph}
+                  </p>
+                );
+              })}
             </div>
 
             {resources.length > 0 && (
@@ -167,6 +184,36 @@ export default async function AnnouncementDetailPage({
                     />
                   ))}
                 </div>
+              </section>
+            )}
+            {contact && (
+              <section className="mt-12">
+                <h2 className="text-2xl font-semibold tracking-tight text-(--navy)">
+                  {contact.heading}
+                </h2>
+                <address className="mt-3 text-base leading-8 not-italic text-(--ink-muted) sm:text-lg sm:leading-9">
+                  {contact.name}
+                  <br />
+                  {contact.role}
+                  <br />
+                  {contact.department}
+                  <br />
+                  Phone:{" "}
+                  <a
+                    href={`tel:${contact.phone.replaceAll("-", "")}`}
+                    className="underline decoration-(--line) underline-offset-4 hover:text-(--red)"
+                  >
+                    {contact.phone}
+                  </a>
+                  <br />
+                  Email:{" "}
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="break-words underline decoration-(--line) underline-offset-4 hover:text-(--red)"
+                  >
+                    {contact.email}
+                  </a>
+                </address>
               </section>
             )}
           </div>
